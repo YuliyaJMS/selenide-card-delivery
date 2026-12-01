@@ -24,11 +24,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Start SUT (app-card-delivery.jar)
-        run: |
-          java -jar ./artifacts/app-card-delivery.jar &
-          echo "Waiting for SUT to start on port 9999..."
-          timeout 60 bash -c 'until curl -s http://localhost:9999 > /dev/null; do sleep 1; done'
-          echo "SUT is up!"
+        run: java -jar ./artifacts/app-card-delivery.jar &
 
       - name: Run tests in headless mode
         run: ./gradlew test --info -Dselenide.headless=true
