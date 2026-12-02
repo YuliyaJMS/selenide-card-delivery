@@ -42,6 +42,6 @@ public class CardDeliveryTest {
 
         $(By.cssSelector("div.notification__content"))
                 .shouldBe(visible, Duration.ofSeconds(15))
-                .shouldHave(text(validDate));
+                .shouldHave(text("Встреча успешно забронирована на " + validDate));
     }
 }
